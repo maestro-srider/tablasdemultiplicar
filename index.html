@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tablas del 2 al 9</title>
+  <style>
+    :root{
+      --bg:#f6f0e6;
+      --card:#fff7ec;
+      --ink:#2b2b2b;
+      --muted:#6b6b6b;
+      --accent:#2f7d5b;
+      --accent2:#8bbf3d;
+      --danger:#b63a3a;
+      --line:#e6d9c7;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+    body{
+      margin:0;
+      background: radial-gradient(900px 500px at 15% 10%, rgba(47,125,91,.10), transparent 60%),
+                  radial-gradient(700px 400px at 85% 20%, rgba(139,191,61,.12), transparent 55%),
+                  linear-gradient(180deg, #f7f1e8, var(--bg));
+      color:var(--ink);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+    .app{
+      width:min(980px, 100%);
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+    }
+    @media (max-width: 860px){
+      .app{ grid-template-columns: 1fr; }
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,247,236,.9));
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding:18px;
+    }
+    h1{
+      margin:0 0 6px 0;
+      font-size: 22px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 0 14px 0;
+      color:var(--muted);
+      font-size: 14px;
+      line-height:1.3;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    label{
+      font-size:13px;
+      color:var(--muted);
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    select, input[type="number"], input[type="text"]{
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--ink);
+      outline:none;
+      font-size:15px;
+    }
+    input[type="number"]{ width:90px; }
+    .btn{
+      border:none;
+      border-radius: 14px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:14px;
+      color:#fff;
+      background: linear-gradient(135deg, var(--accent), #1f5c43);
+      box-shadow: 0 8px 18px rgba(47,125,91,.20);
+      transition: transform .05s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn.secondary{
+      background: linear-gradient(135deg, #7a5a2b, #5a4221);
+      box-shadow: 0 8px 18px rgba(90,66,33,.18);
+    }
+    .btn.ghost{
+      background:#fff;
+      color:var(--ink);
+      border:1px solid var(--line);
+      box-shadow:none;
+      font-weight:700;
+    }
+    .pill{
+      padding:8px 10px;
+      border:1px dashed var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      font-size:13px;
+      color:var(--muted);
+    }
+    .question{
+      margin-top:14px;
+      padding:16px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: linear-gradient(135deg, rgba(47,125,91,.08), rgba(139,191,61,.08));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .qtext{
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:.4px;
+    }
+    .answerArea{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .msg{
+      margin-top:10px;
+      min-height: 22px;
+      font-weight:700;
+    }
+    .msg.ok{ color: var(--accent); }
+    .msg.bad{ color: var(--danger); }
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .stat{
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      padding:12px;
+    }
+    .stat .k{ color:var(--muted); font-size:12px; }
+    .stat .v{ font-size:20px; font-weight:900; margin-top:4px; }
+    .list{
+      margin-top:10px;
+      max-height: 210px;
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.75);
+    }
+    .item{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      border-bottom:1px solid rgba(230,217,199,.8);
+      font-size:14px;
+    }
+    .item:last-child{ border-bottom:none; }
+    .badge{
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .footer{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.3;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <h1>Preguntador de tablas (2–9)</h1>
+      <p class="sub">Modo “sin repeticiones”: no repite la misma operación hasta agotar todas las combinaciones del rango elegido.</p>
+
+      <div class="row">
+        <label>Desde
+          <select id="fromSel">
+            <option>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option><option selected>9</option>
+          </select>
+        </label>
+
+        <label>Hasta
+          <select id="toSel">
+            <option>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option><option selected>9</option>
+          </select>
+        </label>
+
+        <label>Multiplicador
+          <select id="multRange">
+            <option value="10">0–10</option>
+            <option value="12" selected>0–12</option>
+          </select>
+        </label>
+
+        <label class="pill"><input id="noRepeat" type="checkbox" checked /> Sin repeticiones</label>
+        <label class="pill"><input id="autoNext" type="checkbox" checked /> Siguiente automática al acertar</label>
+
+        <button class="btn secondary" id="startBtn">Empezar / Reiniciar</button>
+        <button class="btn ghost" id="reviewBtn" title="Solo repasa los fallos acumulados">Repasar fallos</button>
+      </div>
+
+      <div class="question" id="questionBox" aria-live="polite">
+        <div class="qtext" id="qText">Pulsa “Empezar”</div>
+        <div class="answerArea">
+          <input id="ans" type="number" inputmode="numeric" placeholder="Respuesta" />
+          <button class="btn" id="checkBtn">Comprobar</button>
+          <button class="btn ghost" id="skipBtn" title="Pasa a la siguiente (cuenta como fallo)">Saltar</button>
+        </div>
+      </div>
+
+      <div class="msg" id="msg"></div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Aciertos</div><div class="v" id="ok">0</div></div>
+        <div class="stat"><div class="k">Fallos</div><div class="v" id="bad">0</div></div>
+        <div class="stat"><div class="k">Racha</div><div class="v" id="streak">0</div></div>
+      </div>
+
+      <p class="footer">
+        Consejo rápido: si quieres que sea “solo del 2 al 9”, deja Desde=2 y Hasta=9 y listo.
+        Guarda progreso en este navegador automáticamente.
+      </p>
+    </div>
+
+    <div class="card">
+      <h1>Registro</h1>
+      <p class="sub">Últimas respuestas y lista de fallos para repasar.</p>
+
+      <div class="row">
+        <span class="pill">Quedan en el mazo: <b id="remaining">0</b></span>
+        <span class="pill">Fallos acumulados: <b id="missCount">0</b></span>
+        <button class="btn ghost" id="clearLogBtn">Vaciar registro</button>
+        <button class="btn ghost" id="clearMissBtn">Borrar fallos</button>
+      </div>
+
+      <div class="list" id="logList" aria-label="Registro de respuestas"></div>
+
+      <h1 style="margin-top:16px;">Fallos</h1>
+      <div class="list" id="missList" aria-label="Lista de fallos"></div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const fromSel = $("fromSel");
+  const toSel = $("toSel");
+  const multRange = $("multRange");
+  const noRepeat = $("noRepeat");
+  const autoNext = $("autoNext");
+
+  const startBtn = $("startBtn");
+  const reviewBtn = $("reviewBtn");
+  const qText = $("qText");
+  const ans = $("ans");
+  const checkBtn = $("checkBtn");
+  const skipBtn = $("skipBtn");
+  const msg = $("msg");
+
+  const okEl = $("ok");
+  const badEl = $("bad");
+  const streakEl = $("streak");
+  const remainingEl = $("remaining");
+  const missCountEl = $("missCount");
+
+  const logList = $("logList");
+  const missList = $("missList");
+  const clearLogBtn = $("clearLogBtn");
+  const clearMissBtn = $("clearMissBtn");
+
+  const STORAGE_KEY = "tablas_2a9_v1";
+
+  let state = load() || {
+    settings: { from: 2, to: 9, maxMult: 12, noRepeat: true, autoNext: true },
+    stats: { ok: 0, bad: 0, streak: 0 },
+    deck: [],
+    current: null,
+    log: [],
+    misses: {} // key => {a,b, tries, lastWrong}
+  };
+
+  function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function load(){
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); }
+    catch { return null; }
+  }
+
+  function clampSettings(){
+    let f = parseInt(fromSel.value,10);
+    let t = parseInt(toSel.value,10);
+    if (f > t) [f,t] = [t,f];
+    state.settings.from = f;
+    state.settings.to = t;
+    state.settings.maxMult = parseInt(multRange.value,10);
+    state.settings.noRepeat = !!noRepeat.checked;
+    state.settings.autoNext = !!autoNext.checked;
+  }
+
+  function buildDeck(){
+    const { from, to, maxMult } = state.settings;
+    const deck = [];
+    for(let a = from; a <= to; a++){
+      for(let b = 0; b <= maxMult; b++){
+        deck.push({ a, b });
+      }
+    }
+    // barajar
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    state.deck = deck;
+  }
+
+  function nextQuestion(fromReview=false){
+    msg.textContent = "";
+    msg.className = "msg";
+
+    if(fromReview){
+      const keys = Object.keys(state.misses);
+      if(!keys.length){
+        qText.textContent = "No hay fallos para repasar 🙂";
+        state.current = null;
+        render();
+        save();
+        return;
+      }
+      // elegir un fallo al azar
+      const k = keys[Math.floor(Math.random() * keys.length)];
+      state.current = { ...state.misses[k].op, review:true, key:k };
+      qText.textContent = `${state.current.a} × ${state.current.b} = ?`;
+      ans.value = "";
+      ans.focus();
+      render();
+      save();
+      return;
+    }
+
+    if(state.settings.noRepeat){
+      if(state.deck.length === 0){
+        qText.textContent = "¡Mazo agotado! Pulsa “Empezar / Reiniciar”.";
+        state.current = null;
+        render();
+        save();
+        return;
+      }
+      state.current = { ...state.deck.pop(), review:false };
+    } else {
+      const { from, to, maxMult } = state.settings;
+      const a = randInt(from, to);
+      const b = randInt(0, maxMult);
+      state.current = { a, b, review:false };
+    }
+
+    qText.textContent = `${state.current.a} × ${state.current.b} = ?`;
+    ans.value = "";
+    ans.focus();
+    render();
+    save();
+  }
+
+  function randInt(min, max){
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function keyOf(op){ return `${op.a}x${op.b}`; }
+
+  function addLog(entry){
+    state.log.unshift(entry);
+    state.log = state.log.slice(0, 60);
+  }
+
+  function markMiss(op){
+    const k = keyOf(op);
+    const prev = state.misses[k] || { op:{a:op.a, b:op.b}, tries:0, lastWrong:null };
+    prev.tries += 1;
+    prev.lastWrong = Date.now();
+    state.misses[k] = prev;
+  }
+
+  function clearMessageSoon(){
+    setTimeout(() => {
+      msg.textContent = "";
+      msg.className = "msg";
+    }, 1200);
+  }
+
+  function checkAnswer(){
+    if(!state.current) return;
+    const val = ans.value.trim();
+    if(val === "") return;
+
+    const given = Number(val);
+    const correct = state.current.a * state.current.b;
+
+    if(given === correct){
+      state.stats.ok += 1;
+      state.stats.streak += 1;
+
+      addLog({
+        ok:true,
+        text:`${state.current.a}×${state.current.b}=${given}`,
+        ts: Date.now(),
+        note: state.current.review ? "repaso" : ""
+      });
+
+      // si era repaso, lo eliminamos de fallos
+      if(state.current.review && state.current.key && state.misses[state.current.key]){
+        delete state.misses[state.current.key];
+      }
+
+      msg.textContent = "✅ ¡Correcto!";
+      msg.className = "msg ok";
+      render();
+      save();
+
+      if(state.settings.autoNext){
+        setTimeout(() => nextQuestion(state.current.review), 400);
+      } else {
+        clearMessageSoon();
+      }
+    } else {
+      state.stats.bad += 1;
+      state.stats.streak = 0;
+
+      addLog({
+        ok:false,
+        text:`${state.current.a}×${state.current.b}=${given} (era ${correct})`,
+        ts: Date.now(),
+        note: state.current.review ? "repaso" : ""
+      });
+
+      markMiss(state.current);
+
+      msg.textContent = `❌ Era ${correct}`;
+      msg.className = "msg bad";
+      render();
+      save();
+      ans.select();
+    }
+  }
+
+  function skip(){
+    if(!state.current) return;
+    const correct = state.current.a * state.current.b;
+    state.stats.bad += 1;
+    state.stats.streak = 0;
+
+    addLog({
+      ok:false,
+      text:`${state.current.a}×${state.current.b} (saltada) era ${correct}`,
+      ts: Date.now(),
+      note: state.current.review ? "repaso" : ""
+    });
+
+    markMiss(state.current);
+    render();
+    save();
+    nextQuestion(state.current.review);
+  }
+
+  function start(rebuild=true){
+    clampSettings();
+    if(rebuild) buildDeck();
+    state.stats = { ok: 0, bad: 0, streak: 0 };
+    state.current = null;
+    msg.textContent = "";
+    msg.className = "msg";
+    render();
+    save();
+    nextQuestion(false);
+  }
+
+  function startReview(){
+    msg.textContent = "";
+    msg.className = "msg";
+    nextQuestion(true);
+  }
+
+  function render(){
+    okEl.textContent = state.stats.ok;
+    badEl.textContent = state.stats.bad;
+    streakEl.textContent = state.stats.streak;
+
+    remainingEl.textContent = state.settings.noRepeat ? state.deck.length : "∞";
+    missCountEl.textContent = Object.keys(state.misses).length;
+
+    // settings UI
+    fromSel.value = String(state.settings.from);
+    toSel.value = String(state.settings.to);
+    multRange.value = String(state.settings.maxMult);
+    noRepeat.checked = state.settings.noRepeat;
+    autoNext.checked = state.settings.autoNext;
+
+    // log
+    logList.innerHTML = "";
+    if(!state.log.length){
+      logList.innerHTML = `<div class="item"><span>Sin registro todavía</span><span class="badge">—</span></div>`;
+    } else {
+      for(const e of state.log){
+        const d = new Date(e.ts);
+        const hh = String(d.getHours()).padStart(2,"0");
+        const mm = String(d.getMinutes()).padStart(2,"0");
+        const badge = e.ok ? "✅" : "❌";
+        const note = e.note ? ` • ${e.note}` : "";
+        const el = document.createElement("div");
+        el.className = "item";
+        el.innerHTML = `<span>${e.text}<span style="color:var(--muted);font-size:12px;">${note}</span></span>
+                        <span class="badge">${badge} ${hh}:${mm}</span>`;
+        logList.appendChild(el);
+      }
+    }
+
+    // misses
+    missList.innerHTML = "";
+    const missKeys = Object.keys(state.misses)
+      .sort((a,b) => (state.misses[b].tries - state.misses[a].tries));
+    if(!missKeys.length){
+      missList.innerHTML = `<div class="item"><span>No hay fallos 🎉</span><span class="badge">—</span></div>`;
+    } else {
+      for(const k of missKeys){
+        const m = state.misses[k];
+        const op = m.op;
+        const el = document.createElement("div");
+        el.className = "item";
+        el.innerHTML = `<span><b>${op.a} × ${op.b}</b> = ${op.a*op.b}</span>
+                        <span class="badge">fallos: ${m.tries}</span>`;
+        missList.appendChild(el);
+      }
+    }
+  }
+
+  // events
+  startBtn.addEventListener("click", () => start(true));
+  reviewBtn.addEventListener("click", () => startReview());
+  checkBtn.addEventListener("click", checkAnswer);
+  skipBtn.addEventListener("click", skip);
+  ans.addEventListener("keydown", (e) => {
+    if(e.key === "Enter") checkAnswer();
+  });
+
+  clearLogBtn.addEventListener("click", () => {
+    state.log = [];
+    render(); save();
+  });
+
+  clearMissBtn.addEventListener("click", () => {
+    state.misses = {};
+    render(); save();
+  });
+
+  // keep deck consistent when toggling settings (sin reiniciar stats)
+  [fromSel, toSel, multRange, noRepeat, autoNext].forEach(el => {
+    el.addEventListener("change", () => {
+      clampSettings();
+      if(state.settings.noRepeat){
+        buildDeck();
+      }
+      render();
+      save();
+    });
+  });
+
+  // init
+  // Si no hay deck o settings inválidos, crear uno
+  clampSettings();
+  if(!Array.isArray(state.deck)) state.deck = [];
+  if(state.settings.noRepeat && state.deck.length === 0) buildDeck();
+
+  render();
+  save();
+})();
+</script>
+</body>
+</html>
